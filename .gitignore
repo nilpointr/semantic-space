@@ -1,0 +1,100 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+wheels/
+sdist/
+develop-eggs/
+.eggs/
+lib/
+lib64/
+parts/
+var/
+*.manifest
+*.spec
+MANIFEST
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+.env
+.python-version
+
+# Distribution / packaging
+pip-wheel-metadata/
+share/python-wheels/
+*.whl
+
+# Jupyter / IPython
+.ipynb_checkpoints/
+*.ipynb
+profile_default/
+ipython_config.py
+
+# Gensim model cache (can be hundreds of MB)
+~/gensim-data/
+gensim-data/
+
+# Plotly / output artifacts
+*.html
+*.png
+*.pdf
+*.svg
+
+# numpy / scipy compiled extensions
+*.npy
+*.npz
+
+# Testing
+.tox/
+.nox/
+.pytest_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+*.log
+nosetests.xml
+
+# Type checking
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pytype/
+.pyre/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+.fseventsd
+.TemporaryItems
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.ropeproject/
+.spyderproject.cfg
+.spyproject/
+
+# Claude Code
+.claude/
+
+# Secrets / local config
+.env.local
+.env.*.local
+secrets.json
