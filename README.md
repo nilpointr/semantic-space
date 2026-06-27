@@ -111,9 +111,39 @@ Prints the top `n` most similar words (default 15) with scores. No plot — some
 
 ---
 
+## Credit
+
+Inspired by [3Blue1Brown](https://www.youtube.com/@3blue1brown) — specifically the video
+**[Transformers, the tech behind LLMs | Deep Learning Chapter 5](https://www.youtube.com/watch?v=wjZofJX0v4M)**,
+which visualizes word embeddings and the king − man + woman = queen analogy better than
+anything else on the internet. Go watch it.
+
+---
+
 ## Notes
 
 - All input is lowercased automatically.
 - Words not in the 400k vocabulary get a polite error, not a crash.
 - PCA is fitted fresh for each plot, so axis labels include explained variance — PC1 (38.2%), etc.
-- The model file lives in gensim's cache directory after the first download.
+- The model file lives in gensim's cache directory after the first download (`~/gensim-data/`). To free up space, just delete that folder — gensim will re-download on next use.
+
+## Swapping models
+
+Changing `MODEL_NAME` at the top of `explorer.py` is all it takes. Any gensim-compatible model works. To see what's available:
+
+```python
+import gensim.downloader as api
+print(list(api.info()['models'].keys()))
+```
+
+Some options worth knowing about:
+
+| Model | Size | Dims | Notes |
+|---|---|---|---|
+| `glove-wiki-gigaword-50` | 66 MB | 50 | default — fast, lightweight |
+| `glove-wiki-gigaword-100` | 128 MB | 100 | more nuance, same vocab |
+| `glove-wiki-gigaword-300` | 376 MB | 300 | diminishing returns for visualization |
+| `word2vec-google-news-300` | 1.6 GB | 300 | different corpus, stronger on proper nouns |
+| `fasttext-wiki-news-subwords-300` | 958 MB | 300 | handles unknown words via character n-grams |
+
+PCA handles the dimensionality difference automatically. The fasttext model is the odd one out — it can embed words outside its vocabulary, so `_check()` would need updating if you switch to it.
